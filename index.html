@@ -174,27 +174,33 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(7, 8, 15, 0.92);
+    background: rgba(7, 8, 15, 0.95);
     backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
-    padding: 16px 32px;
+    padding: 12px 20px;
     display: flex;
-    gap: 16px;
-    align-items: center;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 10px;
     animation: fadeUp 0.8s 0.3s ease both;
+  }
+ 
+  .controls-top {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
   }
  
   .search-wrap {
     position: relative;
     flex: 1;
-    min-width: 200px;
-    max-width: 340px;
+    min-width: 0;
   }
  
   .search-wrap svg {
     position: absolute;
-    left: 14px;
+    left: 12px;
     top: 50%;
     transform: translateY(-50%);
     color: var(--muted);
@@ -206,30 +212,42 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 10px 14px 10px 40px;
+    padding: 10px 12px 10px 36px;
     color: var(--text);
     font-family: var(--mono);
     font-size: 13px;
     outline: none;
     transition: border-color 0.2s;
+    -webkit-appearance: none;
   }
   #search:focus { border-color: #4f7cff55; }
   #search::placeholder { color: var(--muted); }
  
-  .filters {
+  .count-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+ 
+  .filters-scroll {
     display: flex;
     gap: 8px;
-    flex-wrap: wrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
     align-items: center;
-    flex: 1;
   }
+  .filters-scroll::-webkit-scrollbar { display: none; }
  
   .filter-btn {
     font-family: var(--mono);
     font-size: 10px;
     letter-spacing: 1px;
     text-transform: uppercase;
-    padding: 6px 14px;
+    padding: 7px 14px;
     border-radius: 20px;
     border: 1px solid var(--border);
     background: transparent;
@@ -237,20 +255,15 @@
     cursor: pointer;
     transition: all 0.18s;
     white-space: nowrap;
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
   .filter-btn:hover { border-color: #4f7cff55; color: var(--text); }
   .filter-btn.active {
     background: #4f7cff;
     border-color: #4f7cff;
     color: #fff;
-  }
- 
-  .count-badge {
-    margin-left: auto;
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
-    white-space: nowrap;
   }
  
   /* ── GRID ── */
@@ -286,11 +299,13 @@
     cursor: pointer;
     transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     position: relative;
-    overflow: hidden;
-    min-height: 110px;
+    overflow: visible;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     animation: fadeIn 0.4s ease both;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
  
   .card:hover {
@@ -407,15 +422,25 @@
   }
  
   /* ── RESPONSIVE ── */
-  @media (max-width: 640px) {
-    .hero { padding: 64px 20px 48px; }
-    .controls { padding: 12px 16px; }
-    .grid-wrap { padding: 24px 12px 60px; }
-    .grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-    .card { min-height: 90px; padding: 14px 14px; }
+  @media (max-width: 768px) {
+    .hero { padding: 60px 20px 40px; }
+    .hero-sub { font-size: 13px; }
+    .grid-wrap { padding: 20px 12px 60px; }
+    .grid { grid-template-columns: 1fr; gap: 10px; }
+    .card { padding: 16px; }
+    .card-text { font-size: 14px; line-height: 1.7; }
   }
-  @media (max-width: 400px) {
-    .grid { grid-template-columns: 1fr; }
+  @media (min-width: 769px) {
+    .controls {
+      flex-direction: row;
+      align-items: center;
+      padding: 14px 32px;
+      gap: 16px;
+    }
+    .controls-top { flex: 0 0 auto; width: auto; max-width: 340px; }
+    .search-wrap { max-width: 300px; }
+    .filters-scroll { flex: 1; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
   }
 </style>
 </head>
@@ -449,14 +474,16 @@
  
 <!-- CONTROLS -->
 <div class="controls">
-  <div class="search-wrap">
-    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-    </svg>
-    <input id="search" type="text" placeholder="Search facts...">
+  <div class="controls-top">
+    <div class="search-wrap">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input id="search" type="text" placeholder="Search facts...">
+    </div>
+    <span class="count-badge" id="count-badge">100 facts</span>
   </div>
-  <div class="filters" id="filters"></div>
-  <span class="count-badge" id="count-badge">100 facts</span>
+  <div class="filters-scroll" id="filters"></div>
 </div>
  
 <!-- GRID -->
@@ -726,6 +753,7 @@ function render() {
         const skel = document.createElement("div");
         skel.className = "card-skeleton";
         skel.innerHTML = `<div class="skel"></div><div class="skel"></div><div class="skel"></div>`;
+        skel.style.minHeight = "40px";
         const tap = document.createElement("p");
         tap.className = "card-reveal";
         tap.textContent = "tap to reveal";
