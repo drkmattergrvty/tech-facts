@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Tech &amp; Computer Facts</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ── PASSWORD SCREEN ── */
+  #pw-screen {
+    position: fixed; inset: 0;
+    background: #07080f;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 24px;
+    font-family: 'Space Mono', monospace;
+  }
+  #pw-screen h2 {
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #4a4f6a;
+  }
+  #pw-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 280px;
+  }
+  #pw-input {
+    width: 100%;
+    background: #0e1018;
+    border: 1px solid #1a1d2e;
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: #e8eaf2;
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    text-align: center;
+    letter-spacing: 3px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  #pw-input:focus { border-color: #4f7cff55; }
+  #pw-input.shake {
+    animation: shake 0.4s ease;
+    border-color: #ff5577;
+  }
+  #pw-btn {
+    width: 100%;
+    background: #4f7cff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    color: #fff;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  #pw-btn:hover { background: #3a6aee; }
+  #pw-btn:active { transform: scale(0.98); }
+  #pw-error {
+    font-size: 11px;
+    color: #ff5577;
+    letter-spacing: 1px;
+    min-height: 16px;
+  }
+  #pw-hint {
+    font-size: 10px;
+    color: #1e2235;
+    letter-spacing: 1px;
+  }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%      { transform: translateX(-8px); }
+    40%      { transform: translateX(8px); }
+    60%      { transform: translateX(-6px); }
+    80%      { transform: translateX(6px); }
+  }
+  #main-content { display: none; }
+ 
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --bg: #07080f;
+    --surface: #0e1018;
+    --border: #1a1d2e;
+    --text: #e8eaf2;
+    --muted: #4a4f6a;
+    --mono: 'Space Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+ 
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+ 
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    padding: 100px 32px 80px;
+    text-align: center;
+    overflow: hidden;
+  }
+ 
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.12;
+    pointer-events: none;
+  }
+  .hero-glow-1 { background: #4f7cff; top: -200px; left: -100px; }
+  .hero-glow-2 { background: #ff6b6b; top: -200px; right: -100px; }
+  .hero-glow-3 { background: #00e5a0; bottom: -200px; left: 50%; transform: translateX(-50%); }
+ 
+  .hero-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s ease both;
+  }
+ 
+  .hero-title {
+    font-family: var(--mono);
+    font-size: clamp(56px, 10vw, 120px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -3px;
+    background: linear-gradient(135deg, #ffffff 0%, #a0a8d0 60%, #4f7cff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+ 
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted);
+    margin-top: 20px;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+ 
+  /* ── CONTROLS ── */
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(7, 8, 15, 0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 32px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+ 
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+    max-width: 340px;
+  }
+ 
+  .search-wrap svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+ 
+  #search {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px 10px 40px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  #search:focus { border-color: #4f7cff55; }
+  #search::placeholder { color: var(--muted); }
+ 
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    flex: 1;
+  }
+ 
+  .filter-btn {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .filter-btn:hover { border-color: #4f7cff55; color: var(--text); }
+  .filter-btn.active {
+    background: #4f7cff;
+    border-color: #4f7cff;
+    color: #fff;
+  }
+ 
+  .count-badge {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+ 
+  /* ── GRID ── */
+  .grid-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+ 
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 40px 0 16px;
+    padding-left: 4px;
+  }
+  .section-label:first-child { margin-top: 0; }
+ 
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+ 
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+    min-height: 110px;
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.4s ease both;
+  }
+ 
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+ 
+  .card.open {
+    border-color: var(--cat-color, #4f7cff);
+    box-shadow: 0 0 0 1px var(--cat-color, #4f7cff), 0 8px 40px rgba(0,0,0,0.5);
+  }
+ 
+  .card-bar {
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--cat-color, #4f7cff);
+    opacity: 0;
+    transition: opacity 0.2s;
+    border-radius: 10px 0 0 10px;
+  }
+  .card.open .card-bar { opacity: 1; }
+ 
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+ 
+  .card-cat {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--cat-color, #4f7cff);
+  }
+ 
+  .card-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #1e2235;
+  }
+ 
+  .card-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+ 
+  .skel {
+    height: 8px;
+    background: #1a1d2e;
+    border-radius: 4px;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  .skel:nth-child(1) { width: 92%; }
+  .skel:nth-child(2) { width: 78%; }
+  .skel:nth-child(3) { width: 55%; }
+ 
+  .card-reveal {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #1e2235;
+    text-transform: uppercase;
+    margin-top: 12px;
+  }
+ 
+  .card-text {
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #c8ccdf;
+    flex: 1;
+  }
+ 
+  /* ── EMPTY ── */
+  .empty {
+    text-align: center;
+    padding: 80px 32px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 13px;
+    display: none;
+  }
+ 
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 32px;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+ 
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50%       { opacity: 0.8; }
+  }
+ 
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .hero { padding: 64px 20px 48px; }
+    .controls { padding: 12px 16px; }
+    .grid-wrap { padding: 24px 12px 60px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .card { min-height: 90px; padding: 14px 14px; }
+  }
+  @media (max-width: 400px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- PASSWORD SCREEN -->
+<div id="pw-screen">
+  <h2>🔒 Enter Password</h2>
+  <div id="pw-wrap">
+    <input id="pw-input" type="password" placeholder="••••••••••••" autocomplete="off" />
+    <button id="pw-btn">Unlock</button>
+    <p id="pw-error"></p>
+    <p id="pw-hint">Shared privately</p>
+  </div>
+</div>
+ 
+<!-- MAIN CONTENT -->
+<div id="main-content">
+ 
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+  <div class="hero-glow hero-glow-3"></div>
+  <div style="position:relative;z-index:1;">
+    <p class="hero-label">Compiled Intelligence</p>
+    <h1 class="hero-title">100<br>TECH<br>FACTS</h1>
+    <p class="hero-sub">Click any card to reveal &nbsp;·&nbsp; Filter by category &nbsp;·&nbsp; Search to explore</p>
+  </div>
+</section>
+ 
+<!-- CONTROLS -->
+<div class="controls">
+  <div class="search-wrap">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input id="search" type="text" placeholder="Search facts...">
+  </div>
+  <div class="filters" id="filters"></div>
+  <span class="count-badge" id="count-badge">100 facts</span>
+</div>
+ 
+<!-- GRID -->
+<div class="grid-wrap">
+  <div id="grid-container"></div>
+  <p class="empty" id="empty-msg">No facts match your search.</p>
+</div>
+ 
+<footer>100 Tech &amp; Computer Facts &nbsp;·&nbsp; Curated across 18 categories</footer>
+ 
+</div><!-- /main-content -->
+ 
+<script>
+const FACTS = [
+  { id:1,  cat:"Origins",     fact:"The first computer bug was a literal bug — a moth found trapped in a relay of Harvard's Mark II computer in 1947." },
+  { id:2,  cat:"Origins",     fact:'The word "computer" originally referred to humans who performed calculations for a living.' },
+  { id:3,  cat:"Origins",     fact:"The first hard drive, created by IBM in 1956, weighed over a ton and held just 5MB of data." },
+  { id:4,  cat:"Origins",     fact:"The first computer mouse was made of wood, invented by Doug Engelbart in 1964." },
+  { id:5,  cat:"Origins",     fact:"ENIAC (1945), one of the first general-purpose computers, weighed 30 tons and took up 1,800 square feet." },
+  { id:6,  cat:"Internet",    fact:"The first website ever published is still online at info.cern.ch — it went live on August 6, 1991." },
+  { id:7,  cat:"Internet",    fact:"About 90% of the world's data has been generated in just the last two years." },
+  { id:8,  cat:"Internet",    fact:"Every minute, over 500 hours of video are uploaded to YouTube." },
+  { id:9,  cat:"Internet",    fact:"There are more devices connected to the internet than there are people on Earth." },
+  { id:10, cat:"Internet",    fact:"The average webpage today is heavier in file size than all the software that sent Apollo 11 to the Moon." },
+  { id:11, cat:"Scale",       fact:"Google processes approximately 8.5 billion searches per day." },
+  { id:12, cat:"Scale",       fact:"If a single Google data center were a country, it would rank among the top 10 electricity consumers in the world." },
+  { id:13, cat:"Scale",       fact:"Amazon processes over 1.6 million packages per day." },
+  { id:14, cat:"Scale",       fact:"Facebook's infrastructure handles over 100 billion messages per day." },
+  { id:15, cat:"Scale",       fact:"The NSA's Utah Data Center can store more than a yottabyte of data — that's 10²⁴ bytes." },
+  { id:16, cat:"AI",          fact:"GPT-3 was trained on roughly 45TB of text data — more than any human could read in thousands of lifetimes." },
+  { id:17, cat:"AI",          fact:"AlphaFold solved a 50-year-old biology problem by predicting protein structures with near-perfect accuracy." },
+  { id:18, cat:"AI",          fact:"In 2016, Google's AlphaGo beat a world champion Go player — a game with more possible moves than atoms in the universe." },
+  { id:19, cat:"AI",          fact:"Neural networks can now generate photorealistic images of people who have never existed." },
+  { id:20, cat:"AI",          fact:"IBM's Deep Blue beat world chess champion Garry Kasparov in 1997, a turning point in AI history." },
+  { id:21, cat:"Hardware",    fact:"Modern CPUs contain over 50 billion transistors on a chip the size of a fingernail." },
+  { id:22, cat:"Hardware",    fact:"The transistors in today's chips are smaller than a coronavirus particle." },
+  { id:23, cat:"Hardware",    fact:"NVIDIA's H100 GPU has 80 billion transistors and can perform 4 quadrillion floating-point operations per second." },
+  { id:24, cat:"Hardware",    fact:"The PlayStation 5's SSD loads data at 5.5GB/s — faster than most desktop computers." },
+  { id:25, cat:"Hardware",    fact:"A modern smartphone has more computing power than all of NASA had when it landed on the Moon." },
+  { id:26, cat:"Hardware",    fact:"The fastest supercomputer (Frontier) can perform over a quintillion calculations per second — that's exascale computing." },
+  { id:27, cat:"Hardware",    fact:"RAM doesn't store data when powered off — every byte vanishes the moment you shut down." },
+  { id:28, cat:"Hardware",    fact:"SSDs use the same flash memory technology as USB drives, just at extreme speeds and densities." },
+  { id:29, cat:"Hardware",    fact:"The Raspberry Pi (~$35) has more processing power than a Cray-1 supercomputer from 1976 that cost $8.8 million." },
+  { id:30, cat:"Hardware",    fact:"Quantum computers use qubits which can be both 0 and 1 simultaneously, thanks to quantum superposition." },
+  { id:31, cat:"Code",        fact:"The Linux kernel has over 27 million lines of code contributed by thousands of developers worldwide." },
+  { id:32, cat:"Code",        fact:"An average software project has about 15–50 bugs per 1,000 lines of code." },
+  { id:33, cat:"Code",        fact:"There are over 700 programming languages in existence today." },
+  { id:34, cat:"Code",        fact:'The "Hello, World!" tradition started with Brian Kernighan\'s 1974 C programming tutorial.' },
+  { id:35, cat:"Code",        fact:"JavaScript was created in just 10 days by Brendan Eich in 1995." },
+  { id:36, cat:"Code",        fact:"Python is named after Monty Python, not the snake." },
+  { id:37, cat:"Code",        fact:"Git was created by Linus Torvalds in just two weeks." },
+  { id:38, cat:"Code",        fact:"The Space Shuttle's software had an error rate of less than 0.1 bugs per 1,000 lines — near-perfect code." },
+  { id:39, cat:"Code",        fact:"COBOL, written in 1959, still processes an estimated $3 trillion in daily commerce." },
+  { id:40, cat:"Code",        fact:"The first version of Windows was basically just a graphical shell running on top of MS-DOS." },
+  { id:41, cat:"Security",    fact:'The most common password worldwide is still "123456."' },
+  { id:42, cat:"Security",    fact:"A hacker compromises 30,000 websites per day globally on average." },
+  { id:43, cat:"Security",    fact:"The Stuxnet worm (2010) is widely believed to be state-sponsored — the world's first true cyberweapon." },
+  { id:44, cat:"Security",    fact:"The Mirai botnet in 2016 crashed much of the internet using compromised IoT devices like baby monitors and DVRs." },
+  { id:45, cat:"Security",    fact:"Cybercrime costs the world economy over $8 trillion per year." },
+  { id:46, cat:"Security",    fact:"SHA-256, securing Bitcoin, has never been broken. Brute-forcing it would take longer than the age of the universe." },
+  { id:47, cat:"Security",    fact:'The first computer virus, Creeper (1971), simply displayed: "I\'m the creeper, catch me if you can!"' },
+  { id:48, cat:"Security",    fact:"Zero-day exploits — unknown vulnerabilities — can sell for millions of dollars on the black market." },
+  { id:49, cat:"Space",       fact:"Voyager 1 sends data back over 24 billion km using a 22-watt transmitter — less power than a refrigerator light bulb." },
+  { id:50, cat:"Space",       fact:"The Mars Ingenuity helicopter runs on a Qualcomm Snapdragon 801 — the same chip in mid-2010s smartphones." },
+  { id:51, cat:"Space",       fact:"The James Webb Space Telescope uses 68GB of solid-state storage and transmits only ~57GB of data per day." },
+  { id:52, cat:"Space",       fact:"NASA's Deep Space Network uses dishes up to 70 meters wide to communicate with spacecraft billions of miles away." },
+  { id:53, cat:"Space",       fact:"The ISS runs on Linux. Critical mission systems depend on open-source software." },
+  { id:54, cat:"Gaming",      fact:"The original Doom (1993) was installed on more PCs than Windows 95 at their respective launch times." },
+  { id:55, cat:"Gaming",      fact:"Minecraft has sold over 238 million copies, making it the best-selling game of all time." },
+  { id:56, cat:"Gaming",      fact:"The first video game with a scrolling screen was Battlezone (1980), an arcade tank game." },
+  { id:57, cat:"Gaming",      fact:"The Nintendo Game Boy used a processor derived from the Intel 8080 — a chip from 1974." },
+  { id:58, cat:"Gaming",      fact:"DOOM's source code was released in 1997. Since then it's been ported to calculators, ATMs, and even a pregnancy test." },
+  { id:59, cat:"Networking",  fact:"Data traveling through fiber optic cables moves at about 70% the speed of light." },
+  { id:60, cat:"Networking",  fact:"The internet backbone consists of physical undersea cables spanning over 1.2 million kilometers across ocean floors." },
+  { id:61, cat:"Networking",  fact:"IPv4 has ~4.3 billion addresses. IPv6 has 340 undecillion — enough for every atom on Earth to have its own IP." },
+  { id:62, cat:"Networking",  fact:"The first transatlantic internet cable (1988) had a bandwidth of just 1.5Mbps." },
+  { id:63, cat:"Networking",  fact:"Wi-Fi stands for nothing — it's a made-up brand name, confirmed by the Wi-Fi Alliance." },
+  { id:64, cat:"Networking",  fact:"BGP, which routes all internet traffic, was sketched on two napkins in 1989." },
+  { id:65, cat:"Crypto",      fact:"Bitcoin's creator, Satoshi Nakamoto, has never been identified and holds over 1 million BTC that has never moved." },
+  { id:66, cat:"Crypto",      fact:"The Bitcoin blockchain has never been successfully hacked in over 15 years of operation." },
+  { id:67, cat:"Crypto",      fact:'Ethereum can execute "smart contracts" — self-enforcing agreements written entirely in code.' },
+  { id:68, cat:"Crypto",      fact:"A man in Wales accidentally threw away a hard drive containing 8,000 Bitcoin and has been trying to excavate the landfill for years." },
+  { id:69, cat:"Crypto",      fact:"Mining one Bitcoin currently requires about 1,400 kWh of energy — similar to powering a US home for 47 days." },
+  { id:70, cat:"Mobile",      fact:"The first mobile phone call was made on April 3, 1973, by Martin Cooper on a Motorola prototype." },
+  { id:71, cat:"Mobile",      fact:"The first iPhone (2007) had 128MB of RAM. Modern flagships have 12–16GB — a 100× increase in 17 years." },
+  { id:72, cat:"Mobile",      fact:"There are more active mobile phones on Earth than toothbrushes." },
+  { id:73, cat:"Mobile",      fact:"Modern smartphones contain gold, silver, and rare earth metals — a ton of iPhones yields more gold than a ton of ore." },
+  { id:74, cat:"Mobile",      fact:"Android and iOS together power over 99.9% of all smartphones in use today." },
+  { id:75, cat:"Companies",   fact:"Apple briefly became the first company to reach a $3 trillion market cap in 2022." },
+  { id:76, cat:"Companies",   fact:'Google was originally called "Backrub" because it analyzed back-links to rank websites.' },
+  { id:77, cat:"Companies",   fact:"Amazon started as an online bookstore. Jeff Bezos wrote the business plan during a cross-country drive." },
+  { id:78, cat:"Companies",   fact:"Microsoft's first product was a BASIC interpreter for the Altair 8800 microcomputer in 1975." },
+  { id:79, cat:"Companies",   fact:"Twitter was coded as a hackathon project in a single day by Jack Dorsey in 2006." },
+  { id:80, cat:"Companies",   fact:"Nokia held over 40% of global mobile phone market share in the early 2000s before the smartphone era." },
+  { id:81, cat:"Storage",     fact:"The entire text of Wikipedia in English takes up about 21GB — fits on a cheap USB drive." },
+  { id:82, cat:"Storage",     fact:"A single human genome contains about 1.5GB of data." },
+  { id:83, cat:"Storage",     fact:"DNA can theoretically store 215 petabytes per gram — scientists have actually encoded data in DNA molecules." },
+  { id:84, cat:"Storage",     fact:"The cloud is not in the sky — it's millions of physical servers in warehouses consuming enormous amounts of electricity." },
+  { id:85, cat:"Storage",     fact:"Waymo's self-driving cars generate about 1TB of sensor data per hour of driving." },
+  { id:86, cat:"Oddities",    fact:"Rubber duck debugging — explaining your code to a rubber duck — is a real and widely used developer technique." },
+  { id:87, cat:"Oddities",    fact:'There\'s a programming language called LOLCODE where you write in meme speak. "HAI 1.2" means "start program."' },
+  { id:88, cat:"Oddities",    fact:"There's a programming language called Brainfuck with only 8 commands, yet it is Turing complete." },
+  { id:89, cat:"Oddities",    fact:'The term "spam" for unwanted email comes from a Monty Python sketch about spam being served at every meal.' },
+  { id:90, cat:"Oddities",    fact:"A group of programmers once bet whether their code would compile on a machine that hadn't been built yet. It did." },
+  { id:91, cat:"Physics",     fact:"Electrons in a CPU travel at near light-speed, but signals are still limited by the physical distance between components." },
+  { id:92, cat:"Physics",     fact:"At the nanoscale of modern transistors, quantum tunneling means electrons can jump through barriers — causing leakage current." },
+  { id:93, cat:"Physics",     fact:"Keeping quantum computers operational requires temperatures colder than outer space — near absolute zero." },
+  { id:94, cat:"Physics",     fact:"Moore's Law — transistor counts doubling every two years — held true for 50+ years before finally slowing down." },
+  { id:95, cat:"Open Source", fact:"Linux powers over 96% of the top 1 million web servers globally." },
+  { id:96, cat:"Open Source", fact:"Android, the world's most-used OS, is built on the Linux kernel." },
+  { id:97, cat:"Open Source", fact:"The Apache HTTP Server (1995) still powers more websites than any other server software." },
+  { id:98, cat:"Open Source", fact:"Wikipedia runs on MediaWiki, an open-source PHP engine that anyone can download and host." },
+  { id:99, cat:"Open Source", fact:"The entire internet infrastructure — DNS, routing, protocols — runs largely on open-source software maintained by volunteers." },
+  { id:100,cat:"Future",      fact:"Neuromorphic chips model brain neurons in silicon. Intel's Loihi 2 has 1 million simulated neurons on a single chip." },
+];
+ 
+const CAT_COLORS = {
+  "Origins":     "#4f9fff",
+  "Internet":    "#2dd4a0",
+  "Scale":       "#b06fff",
+  "AI":          "#ff6b6b",
+  "Hardware":    "#00c9e0",
+  "Code":        "#ffb347",
+  "Security":    "#ff5577",
+  "Space":       "#7c9fff",
+  "Gaming":      "#40e0b0",
+  "Networking":  "#5ba8ff",
+  "Crypto":      "#f4c430",
+  "Mobile":      "#88e05a",
+  "Companies":   "#d07fff",
+  "Storage":     "#30d0d0",
+  "Oddities":    "#ff9a5c",
+  "Physics":     "#6ab0ff",
+  "Open Source": "#5dcc5d",
+  "Future":      "#e07fff",
+};
+ 
+const categories = [...new Set(FACTS.map(f => f.cat))];
+let activeFilter = "All";
+let openCards = new Set();
+let searchQuery = "";
+ 
+// Build filter buttons
+const filtersEl = document.getElementById("filters");
+["All", ...categories].forEach(cat => {
+  const btn = document.createElement("button");
+  btn.className = "filter-btn" + (cat === "All" ? " active" : "");
+  btn.textContent = cat;
+  btn.dataset.cat = cat;
+  if (cat !== "All") {
+    btn.style.setProperty("--cat-color", CAT_COLORS[cat] || "#4f7cff");
+    btn.addEventListener("mouseenter", () => { if (!btn.classList.contains("active")) btn.style.borderColor = (CAT_COLORS[cat] || "#4f7cff") + "88"; });
+    btn.addEventListener("mouseleave", () => { if (!btn.classList.contains("active")) btn.style.borderColor = ""; });
+  }
+  btn.addEventListener("click", () => {
+    activeFilter = cat;
+    document.querySelectorAll(".filter-btn").forEach(b => {
+      b.classList.remove("active");
+      b.style.background = "";
+      b.style.borderColor = "";
+      b.style.color = "";
+    });
+    btn.classList.add("active");
+    if (cat !== "All") {
+      btn.style.background = CAT_COLORS[cat] || "#4f7cff";
+      btn.style.borderColor = CAT_COLORS[cat] || "#4f7cff";
+      btn.style.color = "#fff";
+    } else {
+      btn.style.background = "#4f7cff";
+      btn.style.borderColor = "#4f7cff";
+      btn.style.color = "#fff";
+    }
+    render();
+  });
+  filtersEl.appendChild(btn);
+});
+ 
+// Search
+document.getElementById("search").addEventListener("input", e => {
+  searchQuery = e.target.value.toLowerCase();
+  render();
+});
+ 
+function getFiltered() {
+  return FACTS.filter(f => {
+    const matchCat = activeFilter === "All" || f.cat === activeFilter;
+    const matchSearch = !searchQuery ||
+      f.fact.toLowerCase().includes(searchQuery) ||
+      f.cat.toLowerCase().includes(searchQuery) ||
+      String(f.id).includes(searchQuery);
+    return matchCat && matchSearch;
+  });
+}
+ 
+function render() {
+  const container = document.getElementById("grid-container");
+  const emptyMsg = document.getElementById("empty-msg");
+  const filtered = getFiltered();
+ 
+  document.getElementById("count-badge").textContent =
+    filtered.length === 100 ? "100 facts" : `${filtered.length} / 100 facts`;
+ 
+  container.innerHTML = "";
+ 
+  if (filtered.length === 0) {
+    emptyMsg.style.display = "block";
+    return;
+  }
+  emptyMsg.style.display = "none";
+ 
+  // Group by category preserving order
+  const grouped = {};
+  const catOrder = [];
+  filtered.forEach(f => {
+    if (!grouped[f.cat]) { grouped[f.cat] = []; catOrder.push(f.cat); }
+    grouped[f.cat].push(f);
+  });
+ 
+  const showSections = activeFilter === "All" && !searchQuery;
+ 
+  catOrder.forEach((cat, ci) => {
+    if (showSections) {
+      const label = document.createElement("p");
+      label.className = "section-label";
+      label.textContent = `— ${cat}`;
+      label.style.color = CAT_COLORS[cat] || "#4a4f6a";
+      label.style.animationDelay = (ci * 0.04) + "s";
+      container.appendChild(label);
+    }
+ 
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    container.appendChild(grid);
+ 
+    grouped[cat].forEach((f, i) => {
+      const card = document.createElement("div");
+      card.className = "card" + (openCards.has(f.id) ? " open" : "");
+      card.style.setProperty("--cat-color", CAT_COLORS[f.cat] || "#4f7cff");
+      card.style.animationDelay = (i * 0.04) + "s";
+ 
+      const bar = document.createElement("div");
+      bar.className = "card-bar";
+ 
+      const top = document.createElement("div");
+      top.className = "card-top";
+ 
+      const catLabel = document.createElement("span");
+      catLabel.className = "card-cat";
+      catLabel.textContent = f.cat;
+ 
+      const num = document.createElement("span");
+      num.className = "card-num";
+      num.textContent = "#" + String(f.id).padStart(3, "0");
+ 
+      top.appendChild(catLabel);
+      top.appendChild(num);
+ 
+      card.appendChild(bar);
+      card.appendChild(top);
+ 
+      if (openCards.has(f.id)) {
+        const text = document.createElement("p");
+        text.className = "card-text";
+        text.textContent = f.fact;
+        card.appendChild(text);
+      } else {
+        const skel = document.createElement("div");
+        skel.className = "card-skeleton";
+        skel.innerHTML = `<div class="skel"></div><div class="skel"></div><div class="skel"></div>`;
+        const tap = document.createElement("p");
+        tap.className = "card-reveal";
+        tap.textContent = "tap to reveal";
+        card.appendChild(skel);
+        card.appendChild(tap);
+      }
+ 
+      card.addEventListener("click", () => {
+        if (openCards.has(f.id)) openCards.delete(f.id);
+        else openCards.add(f.id);
+        render();
+      });
+ 
+      grid.appendChild(card);
+    });
+  });
+}
+ 
+render();
+ 
+// ── PASSWORD ──
+(function() {
+  const PASS  = "bananajelly";
+  const input  = document.getElementById("pw-input");
+  const btn    = document.getElementById("pw-btn");
+  const error  = document.getElementById("pw-error");
+  const screen = document.getElementById("pw-screen");
+  const main   = document.getElementById("main-content");
+ 
+  function attempt() {
+    if (input.value === PASS) {
+      screen.style.opacity = "0";
+      screen.style.transition = "opacity 0.4s ease";
+      setTimeout(() => { screen.style.display = "none"; main.style.display = "block"; }, 400);
+    } else {
+      error.textContent = "Incorrect password. Try again.";
+      input.classList.add("shake");
+      input.value = "";
+      setTimeout(() => input.classList.remove("shake"), 500);
+    }
+  }
+ 
+  btn.addEventListener("click", attempt);
+  input.addEventListener("keydown", e => { if (e.key === "Enter") attempt(); });
+  input.focus();
+})();
+</script>
+</body>
+</html>
